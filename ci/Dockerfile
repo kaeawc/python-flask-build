@@ -5,7 +5,7 @@
 # Both stages are Debian 13, so the virtualenv's /usr/bin/python3 (3.13) exists in the runtime.
 # Base images are pinned by digest; Dependabot (docker ecosystem) bumps them.
 
-FROM ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13@sha256:b22461f453ec935bce4a4c3f81f6a0b108868936a28d19ba268187a561bb27af AS uv
 
 FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS build
 RUN apt-get update \
@@ -32,7 +32,7 @@ COPY README.md gunicorn.conf.py ./
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM gcr.io/distroless/python3-debian13:nonroot@sha256:72de1dda9d4c52c370e2ef2d93c28e3e1a8193c92058b7dfa42bace38a83d114
+FROM gcr.io/distroless/python3-debian13:nonroot@sha256:ea9e345788506e3b546f48ac256f461ab4c98bd08360878ae27fb1ec500304f0
 
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
